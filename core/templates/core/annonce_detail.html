@@ -1,0 +1,53 @@
+{% extends "core/base.html" %}
+
+{% block title %}{{ annonce.titre }} — Kaziya{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 py-10">
+    <a href="{% url 'annonces' %}" class="text-sm text-amber-600 hover:underline">← Toutes les annonces</a>
+
+    <div class="bg-white rounded-xl border border-slate-200 p-6 mt-4 shadow-sm">
+        <div class="flex justify-between items-start gap-4 mb-4">
+            <div>
+                <h1 class="text-2xl font-bold">{{ annonce.titre }}</h1>
+                <p class="text-slate-600 text-sm mt-1">
+                    {{ annonce.entreprise.company_name|default:annonce.entreprise.phone }}
+                </p>
+            </div>
+            <span class="bg-slate-100 text-slate-800 text-xs font-semibold px-3 py-1 rounded-full">
+                {{ annonce.get_statut_display }}
+            </span>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-3 text-sm mb-6">
+            <div>
+                <dt class="text-slate-500">Métier</dt>
+                <dd class="font-semibold">{{ annonce.get_metier_display }}</dd>
+            </div>
+            <div>
+                <dt class="text-slate-500">Ville</dt>
+                <dd class="font-semibold">{{ annonce.ville }}</dd>
+            </div>
+            <div>
+                <dt class="text-slate-500">Postes</dt>
+                <dd class="font-semibold">{{ annonce.nombre_postes }}</dd>
+            </div>
+            {% if annonce.date_debut %}
+                <div>
+                    <dt class="text-slate-500">Début</dt>
+                    <dd class="font-semibold">{{ annonce.date_debut|date:"d/m/Y" }}</dd>
+                </div>
+            {% endif %}
+            {% if annonce.salaire_indicatif %}
+                <div class="col-span-2">
+                    <dt class="text-slate-500">Salaire indicatif</dt>
+                    <dd class="font-semibold">{{ annonce.salaire_indicatif }}</dd>
+                </div>
+            {% endif %}
+        </dl>
+
+        <h2 class="font-bold mb-2">Description du poste</h2>
+        <p class="text-slate-700 whitespace-pre-line">{{ annonce.description }}</p>
+    </div>
+</section>
+{% endblock %}

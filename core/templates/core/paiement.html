@@ -1,0 +1,68 @@
+{% extends "core/base.html" %}
+
+{% block title %}Paiement Mobile Money — Kaziya{% endblock %}
+
+{% block content %}
+<section class="max-w-xl mx-auto px-4 py-10">
+    <h1 class="text-2xl font-bold mb-2">Paiement Mobile Money</h1>
+    <p class="text-slate-600 mb-6">
+        {% if plan == 'subscription' %}
+            Accès Recruteur 30 jours — {{ amount }} CDF
+        {% else %}
+            Badge Profil Vérifié — {{ amount }} CDF
+        {% endif %}
+    </p>
+
+    {% if last_error %}
+        <div class="bg-red-50 text-red-800 border border-red-200 rounded-lg px-3 py-2 text-sm mb-4">
+            {{ last_error }}
+        </div>
+    {% endif %}
+
+    {% if last_tx %}
+        <div class="bg-white rounded-xl border border-slate-200 p-4 mb-6 text-sm">
+            <p class="text-slate-700">
+                Dernière transaction : <strong>{{ last_tx.get_transaction_type_display }}</strong> —
+                {{ last_tx.amount_cdf }} CDF — statut : <strong>{{ last_tx.get_status_display }}</strong>
+            </p>
+        </div>
+    {% endif %}
+
+    <form method="post" class="bg-white rounded-xl border border-slate-200 p-6 space-y-4 shadow-sm">
+        {% csrf_token %}
+        <input type="hidden" name="plan" value="{{ plan }}">
+
+        <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Réseau Mobile Money</label>
+            <div class="space-y-2">
+                {% for value, label in networks %}
+                    <label class="flex items-center gap-3 border border-slate-300 rounded-lg px-3 py-2 cursor-pointer hover:bg-slate-50">
+                        <input type="radio" name="network" value="{{ value }}" required class="w-4 h-4">
+                        <span class="text-sm font-medium">{{ label }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1" for="phone_number">
+                Numéro Mobile Money (+243...)
+            </label>
+            <input type="tel" name="phone_number" id="phone_number" required
+                   placeholder="+243970000000"
+                   class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+            <p class="text-xs text-slate-500 mt-1">
+                Vous recevrez une demande de confirmation sur votre téléphone. Validez avec votre code PIN Mobile Money.
+            </p>
+        </div>
+
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-lg px-4 py-3 transition">
+            Payer {{ amount }} CDF
+        </button>
+
+        <p class="text-xs text-slate-500 text-center">
+            Paiement sécurisé via SasPay. Aucune donnée bancaire n'est demandée.
+        </p>
+    </form>
+</section>
+{% endblock %}
